@@ -18,10 +18,5 @@ FROM kcllang/kcl:v0.11.4
 
 COPY --from=vals-builder /usr/local/bin/vals /usr/local/bin/vals
 
-# Плагин ArgoCD зашит в образ: сторона argocd-cmp-server читает
-# /home/argocd/cmp-server/config/plugin.yaml по умолчанию, и тогда
-# volumeMount с ConfigMap (kcl-plugin-config) можно не монтировать.
-RUN mkdir -p /home/argocd/cmp-server/config
-COPY plugin.yaml /home/argocd/cmp-server/config/plugin.yaml
 
 WORKDIR /workdir
